@@ -22,12 +22,23 @@ const App = () => {
         setVotes(copy)
     }
 
+    const mostVotes= Math.max(...votes)
+    const mostVotesIndex = votes.indexOf(mostVotes)
+
     return(
     <div>
-        <p>{anecdotes[selected]}</p>
-        <p>has {votes[selected]} votes</p>
-        <button onClick={updateVoteCount}>Vote</button>
-        <button onClick={() => setSelected(Math.floor(Math.random() * anecdotes.length))}>Next Anecdote</button>
+      <div>
+          <h1>Anecdote of the day</h1>
+          <p>{anecdotes[selected]}</p>
+          <p>has {votes[selected]} votes</p>
+          <button onClick={updateVoteCount}>Vote</button>
+          <button onClick={() => setSelected(Math.floor(Math.random() * anecdotes.length))}>Next Anecdote</button>
+      </div>
+      <div>
+        <h1>Anecdote with most votes</h1>
+        <p>{anecdotes[mostVotesIndex]}</p>
+        <p>has {mostVotes} votes</p>
+      </div>
     </div>
     )
 }
